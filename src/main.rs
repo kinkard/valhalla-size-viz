@@ -235,6 +235,8 @@ enum FetchError {
 fn http_client() -> reqwest::Client {
     // reqwest is built with `rustls-no-provider` to keep rustls on ring instead of its default aws-lc;
     // the provider is process-wide, so a second install (tests build many clients) is a harmless no-op.
+    // rustls 0.23.48 deprecated it for lacking post-quantum key exchange, which plain HTTP-to-rati doesn't need.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     reqwest::Client::builder()
         .no_gzip()

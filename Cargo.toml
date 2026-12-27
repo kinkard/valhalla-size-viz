@@ -2,7 +2,6 @@
 name = "valhalla-size-viz"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.99"
 description = "Visualize Valhalla graph tile sizes on a map"
 readme = "README.md"
 repository = "https://github.com/kinkard/valhalla-size-viz"
